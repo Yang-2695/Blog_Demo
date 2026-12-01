@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="dev.log —— 一个开发者的技术笔记、踩坑记录与工具折腾日志。">
+  <title>dev.log — ~/blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 终端扫描线氛围层 -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <!-- 顶部阅读进度条 -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home">
+      <span class="prompt">&#10148;</span>
+      <span class="path">~/blog</span>
+      <span class="cursor blink" aria-hidden="true">&#9610;</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#home" class="nav-link active" data-nav="home"><span class="nav-num">01.</span> home</a>
+      <a href="#posts" class="nav-link" data-nav="posts"><span class="nav-num">02.</span> posts</a>
+      <a href="#about" class="nav-link" data-nav="about"><span class="nav-num">03.</span> about</a>
+      <a href="#contact" class="nav-link" data-nav="contact"><span class="nav-num">04.</span> contact</a>
+    </nav>
+    <div class="status" aria-hidden="true">
+      <span class="dot"></span> online
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="terminal-window hero-terminal reveal">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title">visitor@dev.log: ~ — zsh</span>
+            <span class="window-meta">utf-8</span>
+          </div>
+          <div class="window-body">
+            <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~</span> <span class="cmd-text">cat ./welcome.txt</span></p>
+            <pre class="ascii-box" id="asciiBanner" aria-label="终端横幅">+------------------------------+
+|  &gt;_ dev.log                |
++------------------------------+</pre>
+            <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~</span> <span class="cmd-text">whoami</span></p>
+            <h1 class="hero-name" id="heroName">Lin <span class="accent">/</span> <span class="dim">@devlin</span></h1>
+            <p class="hero-role" id="heroRole">全栈开发者 · 前端工程化 &amp; 工具链折腾爱好者</p>
+            <p class="hero-desc" id="heroDesc">
+              写代码、拆轮子、记踩坑。这里存放我在 Web 开发、命令行工具和自动化脚本上的笔记，
+              偶尔也聊聊效率工具与折腾心得。
+            </p>
+            <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~</span> <span class="cmd-text">echo $STATUS</span></p>
+            <p class="type-line"><span id="typewriter"></span><span class="cursor blink" aria-hidden="true">&#9610;</span></p>
+            <div class="hero-actions">
+              <a href="#posts" class="btn btn-primary">$ ls ./posts <span aria-hidden="true">&#8594;</span></a>
+              <a href="#about" class="btn btn-ghost">$ cat about.md</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-side reveal" aria-label="系统信息">
+          <div class="terminal-window neofetch">
+            <div class="window-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="window-title">neofetch</span>
+            </div>
+            <div class="window-body">
+              <pre class="fetch-art">
+     ▄▄▄▄▄▄▄
+   ▄█▀     ▀█▄
+  ██  ▄   ▄  ██
+  ██         ██
+   ▀█▄  ▀  ▄█▀
+     ▀▀▀▀▀▀▀
+   <span class="accent">dev.log</span></pre>
+              <ul class="fetch-info" id="fetchInfo">
+                <li><span class="key">user</span><span class="sep">:</span><span class="val" data-fetch="user">@devlin</span></li>
+                <li><span class="key">role</span><span class="sep">:</span><span class="val" data-fetch="role">Full-stack Developer</span></li>
+                <li><span class="key">location</span><span class="sep">:</span><span class="val" data-fetch="location">Shenzhen, CN</span></li>
+                <li><span class="key">shell</span><span class="sep">:</span><span class="val">zsh + starship</span></li>
+                <li><span class="key">editor</span><span class="sep">:</span><span class="val">VS Code / Neovim</span></li>
+                <li><span class="key">stack</span><span class="sep">:</span><span class="val">TS · Node · CSS</span></li>
+                <li><span class="key">uptime</span><span class="sep">:</span><span class="val" id="uptime">0 days</span></li>
+              </ul>
+              <div class="palette" aria-label="主题配色">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+          <div class="terminal-window tip-card">
+            <div class="window-body">
+              <p class="tip-label">// TIP</p>
+              <p class="tip-text">按 <kbd>/</kbd> 快速聚焦搜索框，按 <kbd>Esc</kbd> 关闭文章。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>scroll down</span>
+        <span class="arrow">&#8595;</span>
+      </div>
+    </section>
+
+    <!-- ============ 文章列表 ============ -->
+    <section class="section" id="posts">
+      <div class="section-head reveal">
+        <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~/blog</span> <span class="cmd-text">ls ./posts --all --sort=date</span></p>
+        <h2 class="section-title"><span class="hash">#</span> 文章归档 <span class="count" id="postCount">[ 00 ]</span></h2>
+        <p class="section-sub">技术笔记、踩坑记录与工具折腾日志。点击任意条目展开阅读。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <label class="search-box" for="searchInput">
+          <span class="search-prompt">$</span>
+          <span class="search-cmd">grep -r "</span>
+          <input type="search" id="searchInput" placeholder="关键词" autocomplete="off" spellcheck="false" aria-label="搜索文章">
+          <span class="search-cmd">" ./posts</span>
+          <kbd class="slash-hint">/</kbd>
+        </label>
+        <div class="tags" id="tagFilters" role="group" aria-label="标签筛选"></div>
+      </div>
+
+      <div class="post-list" id="postList"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~/blog</span> <span class="cmd-text">grep -r "..." ./posts</span></p>
+        <p class="empty-title">// 0 results</p>
+        <p class="empty-desc">没有匹配的文章，试试别的关键词或标签。</p>
+        <button class="btn btn-ghost" id="resetFilters">$ rm -rf ./filters</button>
+      </div>
+    </section>
+
+    <!-- ============ 关于我 ============ -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~/blog</span> <span class="cmd-text">cat ./about.md</span></p>
+        <h2 class="section-title"><span class="hash">#</span> 关于我 <span class="count">[ readme ]</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="terminal-window about-text reveal">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title">about.md — 只读</span>
+          </div>
+          <div class="window-body markdown-body">
+            <h3>Hi, I'm Lin <span class="accent">:)</span></h3>
+            <p>一名喜欢把事情自动化的开发者。白天写业务代码，晚上折腾终端配置、构建工具和小脚本，顺手把踩过的坑记下来。</p>
+            <p>相信<strong>「写下来才算真的学会」</strong>，所以这个博客更像一份公开的备忘录：不求篇篇完美，但求每篇都解决过一个真实问题。</p>
+            <blockquote> talk is cheap, show me the code. <span class="dim">— 以及 commit log</span></blockquote>
+            <p>目前关注的方向：前端工程化、浏览器 API 的边界玩法、开发者体验（DX）工具，以及一切能让重复劳动变少的东西。</p>
+            <p class="dim">// 站内所有文章均为示例内容，可在 script.js 的 POSTS 中替换。</p>
+          </div>
+        </div>
+        <div class="terminal-window skills reveal">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title">./stack --chart</span>
+          </div>
+          <div class="window-body">
+            <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~</span> <span class="cmd-text">./skill-level.sh</span></p>
+            <ul class="skill-list" id="skillList"></ul>
+            <p class="skills-note dim">// 熟练度仅供娱乐，真实水平请以 debug 时长为准</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 / 联系 ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <p class="cmd"><span class="prompt">&#10148;</span> <span class="path">~</span> <span class="cmd-text">ping me</span></p>
+        <p class="footer-title">有想法？<span class="accent"> 随时聊聊。</span></p>
+        <p class="footer-desc">技术交流、bug 讨论、或者只是想说句 hello，都欢迎。</p>
+      </div>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> dev.log · built with HTML + CSS + JS</span>
+      <span class="footer-right">visitors: <span id="visitCount">0001</span> <span class="dot small"></span> all systems operational</span>
+    </div>
+  </footer>
+
+  <!-- 返回顶部 -->
+  <button class="back-to-top" id="backToTop" aria-label="返回顶部" title="返回顶部">&#8593;</button>
+
+  <!-- ============ 文章弹层 ============ -->
+  <div class="modal" id="postModal" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="terminal-window modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="window-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="window-title" id="modalTitle">post.md — less</span>
+        <button class="close-btn" id="modalClose" aria-label="关闭文章" data-close="true">&#10005;</button>
+      </div>
+      <div class="window-body modal-body">
+        <div class="modal-meta" id="modalMeta"></div>
+        <article class="markdown-body post-content" id="modalContent"></article>
+        <div class="modal-footer">
+          <span class="dim">// end of file</span>
+          <button class="btn btn-ghost" id="modalBottomClose" data-close="true">:q <span class="dim">[Esc]</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
